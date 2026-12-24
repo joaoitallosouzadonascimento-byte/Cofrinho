@@ -1,14 +1,14 @@
 {
-  "name": "Confrinho",
-  "short_name": "Confrinho",
-  "description": "Junte dinheiro com o método japonês, uma notinha de cada vez.",
+  "name": "Poupi",
+  "short_name": "Poupi",
+  "description": "Poupi: Dinheiro no Lugar.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07020F",
-  "theme_color": "#2B0B52",
+  "background_color": "#06402A",
+  "theme_color": "#0A5A38",
   "icons": [
     {
       "src": "icon-192.png",
