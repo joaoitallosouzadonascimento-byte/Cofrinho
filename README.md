@@ -1,21 +1,40 @@
-# Confrinho
+"Poupi – Dinheiro no Lugar" (poupi-banner.png)
 
-Aplicativo (PWA) de economia pelo método japonês. Funciona no navegador, instala na tela inicial e abre offline.
+🐷 Poupi – Dinheiro no Lugar
 
-## Arquivos (envie todos para a raiz do repositório)
-`index.html`, `manifest.webmanifest`, `sw.js`, `capa.webp`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png`
+Organize seu dinheiro. Realize seus objetivos.
 
-## Publicar no GitHub Pages
-1. Crie um repositório e envie os arquivos acima.
-2. Em **Settings → Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`.
-3. Aguarde cerca de um minuto e abra `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+O Poupi é um aplicativo de organização financeira desenvolvido para tornar o controle do dinheiro simples, elegante e acessível.
 
-## Instalar no celular
-- **Android (Chrome):** menu ⋮ → **Instalar app** (ou **Adicionar à tela inicial**).
-- **iPhone (Safari):** botão Compartilhar → **Adicionar à Tela de Início**.
+Com uma interface moderna e intuitiva, você pode acompanhar suas economias, organizar seus cofres e planejar seus gastos em um só lugar.
 
-## Gerar APK ou AAB (opcional)
-Com o site já publicado, abra https://www.pwabuilder.com, cole o endereço do GitHub Pages e escolha **Android**. Ele gera o pacote para instalar ou enviar à Play Store.
+✨ Funcionalidades
 
-## Atualizar o app
-Depois de mudar qualquer arquivo, aumente a versão em `sw.js` (`confrinho-v1` para `confrinho-v2`) para os celulares baixarem a novidade.
+- 🏠 Início: acompanhe seu saldo total e suas metas.
+- 🐷 Cofres: crie objetivos e acompanhe seu progresso.
+- 📅 Planejamento: organize salário, despesas e gastos mensais.
+- 📊 Relatórios: visualize para onde seu dinheiro está indo.
+- 🎯 Metas: acompanhe suas conquistas financeiras.
+
+📱 Instalação
+
+Baixe a versão mais recente do Poupi na seção Releases deste repositório.
+
+Instale o APK no seu dispositivo Android e comece a organizar suas finanças.
+
+🛠️ Tecnologias
+
+- HTML
+- CSS
+- JavaScript
+- PWA
+
+🚀 Projeto
+
+O Poupi está em desenvolvimento e recebe melhorias para oferecer uma experiência cada vez mais simples e agradável.
+
+---
+
+<p align="center">
+  🐷 **Poupi – Dinheiro no Lugar.**
+</p>
