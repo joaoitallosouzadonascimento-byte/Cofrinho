@@ -33,6 +33,7 @@ jobs:
           cp icon-only.png icon-foreground.png icon-background.png splash.png assets/
           npx cap init Poupi com.confrinho.app --web-dir www
           npx cap add android
+          sed -i 's#<string name="app_name">[^<]*</string>#<string name="app_name">Poupi</string>#; s#<string name="title_activity_main">[^<]*</string>#<string name="title_activity_main">Poupi</string>#' android/app/src/main/res/values/strings.xml
           npx capacitor-assets generate --android
           sed -i 's#<item name="android:background">@null</item>#&\n        <item name="android:windowFullscreen">true</item>\n        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>#' android/app/src/main/res/values/styles.xml
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
