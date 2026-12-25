@@ -1,8 +1,12 @@
-"Poupi – Dinheiro no Lugar" (poupi-banner.png)
+🐷 Poupi — Dinheiro no Lugar
 
-🐷 Poupi – Dinheiro no Lugar
+<p align="center">
+  <img src="./poupi-banner.png" alt="Poupi - Dinheiro no Lugar" width="100%">
+</p><p align="center">
+  **Organize seu dinheiro. Realize seus objetivos.**
+</p>---
 
-Organize seu dinheiro. Realize seus objetivos.
+💚 Sobre o Poupi
 
 O Poupi é um aplicativo de organização financeira desenvolvido para tornar o controle do dinheiro simples, elegante e acessível.
 
@@ -18,23 +22,28 @@ Com uma interface moderna e intuitiva, você pode acompanhar suas economias, org
 
 📱 Instalação
 
-Baixe a versão mais recente do Poupi na seção Releases deste repositório.
+1. Acesse a seção Releases deste repositório.
+2. Baixe a versão mais recente do Poupi.
+3. Instale o APK no seu dispositivo Android.
+4. Abra o aplicativo e comece a organizar suas finanças.
 
-Instale o APK no seu dispositivo Android e comece a organizar suas finanças.
-
-🛠️ Tecnologias
+🛠️ Tecnologias utilizadas
 
 - HTML
 - CSS
 - JavaScript
 - PWA
 
-🚀 Projeto
+🚀 Atualizações
 
-O Poupi está em desenvolvimento e recebe melhorias para oferecer uma experiência cada vez mais simples e agradável.
+O Poupi está em desenvolvimento e recebe melhorias para proporcionar uma experiência cada vez mais simples, rápida e agradável.
+
+Confira a seção Releases para acompanhar as novas versões.
 
 ---
 
 <p align="center">
-  🐷 **Poupi – Dinheiro no Lugar.**
+  🐷 **Poupi — Dinheiro no Lugar.**
+</p><p align="center">
+  Feito com 💚 para facilitar sua organização financeira.
 </p>
