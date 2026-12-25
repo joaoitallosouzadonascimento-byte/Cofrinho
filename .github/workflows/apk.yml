@@ -17,27 +17,81 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Manter a mesma assinatura entre versões
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
       - name: Instalar Capacitor
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets@3 --no-audit --no-fund
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets@3 @capacitor/status-bar@6 @capacitor/share@6 --no-audit --no-fund
       - name: Montar o app
         run: |
           mkdir -p www assets
           cp index.html manifest.webmanifest sw.js capa.webp icon-192.png icon-512.png maskable-512.png apple-touch-icon.png www/
           cp icon-only.png icon-foreground.png icon-background.png splash.png assets/
-          npx cap init Confrinho com.confrinho.app --web-dir www
+          npx cap init Poupi com.confrinho.app --web-dir www
           npx cap add android
+          sed -i 's#<string name="app_name">[^<]*</string>#<string name="app_name">Poupi</string>#; s#<string name="title_activity_main">[^<]*</string>#<string name="title_activity_main">Poupi</string>#' android/app/src/main/res/values/strings.xml
           npx capacitor-assets generate --android
+          sed -i 's#<item name="android:background">@null</item>#&\n        <item name="android:windowFullscreen">true</item>\n        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>#' android/app/src/main/res/values/styles.xml
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          cat > android/app/src/main/java/com/confrinho/app/MainActivity.java <<'EOF'
+          package com.confrinho.app;
+
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.WindowManager;
+          import androidx.core.graphics.Insets;
+          import androidx.core.view.ViewCompat;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+              if (Build.VERSION.SDK_INT >= 28) {
+                WindowManager.LayoutParams lp = getWindow().getAttributes();
+                lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                getWindow().setAttributes(lp);
+              }
+              View content = findViewById(android.R.id.content);
+              ViewCompat.setOnApplyWindowInsetsListener(content, (v, insets) -> {
+                Insets nav = insets.getInsets(WindowInsetsCompat.Type.navigationBars());
+                v.setPadding(0, 0, 0, nav.bottom);
+                return insets;
+              });
+              hideStatus();
+            }
+
+            @Override
+            public void onWindowFocusChanged(boolean hasFocus) {
+              super.onWindowFocusChanged(hasFocus);
+              if (hasFocus) hideStatus();
+            }
+
+            private void hideStatus() {
+              WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+              c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+              c.hide(WindowInsetsCompat.Type.statusBars());
+            }
+          }
+          EOF
           npx cap sync android
       - name: Compilar APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../Confrinho.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../Poupi.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
-          name: Confrinho APK ${{ github.run_number }}
-          files: Confrinho.apk
+          name: Poupi APK ${{ github.run_number }}
+          files: Poupi.apk
